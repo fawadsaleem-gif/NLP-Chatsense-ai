@@ -1,0 +1,36 @@
+﻿timestamp,sender,message,has_media,is_call_event,message_type
+28/11/2026 09:02,Alex,Morning everyone!,0,0,text
+28/11/2026 09:04,Priya,Morning! Are we still meeting at 10?,0,0,text
+28/11/2026 09:05,Daniel,"Yes, I'll be there.",0,0,text
+28/11/2026 09:12,Alex,Great. I will bring the drawings.,0,0,text
+28/11/2026 09:15,Priya,Thanks. Please send the latest PDF too.,0,0,text
+28/11/2026 09:18,Daniel,,1,0,media
+28/11/2026 09:19,Daniel,Sent the updated plan.,0,0,text
+28/11/2026 10:01,Alex,I'm here.,0,0,text
+28/11/2026 10:03,Priya,"On my way, 5 minutes.",0,0,text
+28/11/2026 10:07,Daniel,,0,0,deleted
+28/11/2026 10:10,Alex,Let's start with the ground floor.,0,0,text
+28/11/2026 10:24,Priya,The entrance needs more daylight.,0,0,text
+28/11/2026 10:27,Daniel,Agreed. I'll test another option.,0,0,text
+28/11/2026 11:02,Alex,,1,0,media
+28/11/2026 11:05,Priya,"That helps, thank you.",0,0,text
+28/11/2026 12:30,Daniel,I missed your call.,0,0,text
+28/11/2026 12:31,Alex,No problem. I was checking the dimensions.,0,0,text
+28/11/2026 14:15,Priya,Can everyone review the revised section?,0,0,text
+28/11/2026 14:22,Alex,"Yes, looks good.",0,0,text
+28/11/2026 14:25,Daniel,I have one comment about the stair width.,0,0,text
+28/11/2026 15:40,Priya,,1,0,media
+28/11/2026 15:41,Priya,Added the reference image.,0,0,text
+28/11/2026 16:05,Alex,"Thanks, see you tomorrow.",0,0,text
+29/11/2026 08:45,Daniel,Good morning.,0,0,text
+29/11/2026 08:47,Alex,Morning. I uploaded the model.,0,0,text
+29/11/2026 08:49,Priya,,1,0,media
+29/11/2026 09:10,Daniel,The file looks correct now.,0,0,text
+29/11/2026 09:30,Alex,Shall we meet after lunch?,0,0,text
+29/11/2026 09:33,Priya,"Yes, 14:00 works.",0,0,text
+29/11/2026 09:35,Daniel,Works for me too.,0,0,text
+29/11/2026 13:55,Alex,I'm joining the meeting now.,0,0,text
+29/11/2026 14:03,Priya,Let's review the facade options first.,0,0,text
+29/11/2026 14:18,Daniel,Option B has better shading.,0,0,text
+29/11/2026 14:30,Alex,Agreed.,0,0,text
+29/11/2026 16:20,Priya,Thanks everyone!,0,0,text
