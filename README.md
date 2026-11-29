@@ -1,122 +1,148 @@
----
-title: ChatSense AI
-emoji: 💬
-colorFrom: indigo
-colorTo: cyan
-sdk: gradio
-sdk_version: 6.32.0
-app_file: app.py
-python_version: 3.11
-pinned: false
----
-
 <div align="center">
 
 # 💬 ChatSense AI
 ### WhatsApp Conversation Intelligence
 
-**Turn exported conversations into interactive, explainable insights.**
+**Explore conversations through analytics, topic discovery and experimental flirt-style classification.**
 
-[![GitHub repository](https://img.shields.io/badge/GitHub-Source%20Code-181717?logo=github)](https://github.com/fawadsaleem-gif/NLP-Chatsense-ai)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Gradio](https://img.shields.io/badge/UI-Gradio-FF7C00?logo=gradio&logoColor=white)](https://www.gradio.app/)
+[![Gradio](https://img.shields.io/badge/Gradio-6.32.0-FF7C00?logo=gradio&logoColor=white)](https://www.gradio.app/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Render](https://img.shields.io/badge/Deployment-Render-46E3B7?logo=render&logoColor=black)](https://render.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Portfolio%20Project-blueviolet)](#project-status)
 
-**Explore  |  Discover  |  Understand**
-
-</div>
-
-<div align="center">
-
-![ChatSense AI animated workflow](assets/chatsense-workflow.gif)
-
-<sub>Animated overview: import → parse → analyse → explore</sub>
+**Parse · Analyse · Discover · Explore**
 
 </div>
 
 ---
 
-## Overview
+## Project overview
 
-ChatSense AI is an interactive NLP application that transforms a WhatsApp `.txt` export into a conversation analytics workspace. It combines participant and activity statistics with exploratory natural-language processing (NLP), topic modelling and phrase analysis.
+ChatSense AI is a Python application that analyses exported WhatsApp `.txt` conversations and presents the results in an interactive Gradio dashboard. It combines conversation statistics, participant activity, topic modelling, phrase exploration, text indicators and an experimental Neutral/Flirty text-style classifier.
 
-Instead of manually scanning long chat exports, users can explore **who participated, when messages were sent, which themes appear, and which phrases recur**—through a Gradio dashboard.
+The goal is to make large, unstructured chat exports easier to explore—not to make definitive judgements about people or relationships.
 
-> 🔒 **Privacy matters:** Use synthetic, anonymised or properly consented data. Do not upload private conversations to a public demo. The included sample is fictional. Check the hosting platform's privacy and retention settings before uploading any data.
+## Visual overview
 
-## Core capabilities
+![ChatSense AI project overview](assets/chatsense-ai-overview.png)
 
-<table>
-<tr>
-<td width="50%">
+*Project infographic: system workflow, capabilities, model context and technology stack. The charts and sample values in this designed overview are illustrative; consult the model evaluation section for the reported classifier results.*
 
-### Conversation analytics
-- Message counts and participant activity
-- Daily and hourly activity patterns
-- Media and deleted-message placeholders
-- Interactive tables and charts
+## Animated workflow
 
-</td>
-<td width="50%">
+![ChatSense AI workflow](assets/chatsense-workflow.gif)
 
-### Topic intelligence
-- LDA and NMF topic discovery
-- Keyword-based theme suggestions
-- Topic prevalence and representative messages
-- Daily topic activity and topic mix
+*WhatsApp TXT export → parsing and preprocessing → conversation analytics and NLP → interactive dashboard.*
 
-</td>
-</tr>
-<tr>
-<td width="50%">
+## Key features
 
-### N-gram exploration
-- Unigrams, bigrams and trigrams
-- Phrase frequency ranking
-- Participant phrase comparisons
-- Phrase-to-message exploration
+| Module | What it provides |
+|---|---|
+| **WhatsApp parser** | Extracts timestamps, sender names and message text from supported WhatsApp TXT exports. |
+| **Conversation overview** | Message totals, participant counts, media/deleted placeholders and activity summaries. |
+| **Participant analytics** | Participant message counts and activity comparisons. |
+| **Activity analysis** | Daily and hourly activity charts and weekday/hour heatmaps. |
+| **Topic discovery** | LDA and NMF topic modelling, topic keywords, heuristic theme labels, prevalence and representative messages. |
+| **Topic evolution** | Daily topic counts, topic mix over time and participant–topic comparisons. |
+| **Text intelligence** | Unigram, bigram and trigram analysis, phrase exploration, emoji frequency and question detection. |
+| **Sentiment indicators** | Transparent word-lexicon counts as exploratory wording signals. |
+| **Flirt-style classification** | Experimental Neutral/Flirty message labels from a trained CountVectorizer + Linear SVC pipeline, when the model artifact is available. |
+| **Export** | Generates an HTML report with core analysis outputs. |
 
-</td>
-<td width="50%">
+## Dashboard sections
 
-### Text signals
-- Emoji frequency
-- Question detection
-- Optional language detection
-- Simple lexicon-based wording indicators
+The Gradio interface is organised into the following areas:
 
-</td>
-</tr>
-</table>
+- **Overview** — key conversation metrics and activity visualisations.
+- **Participants** — participant-level statistics.
+- **NLP Intelligence** — experimental Neutral/Flirty predictions and message-level NLP view.
+- **Topic Discovery** — LDA/NMF themes, keywords, prevalence and representative messages.
+- **Topic Evolution** — daily topic activity and topic-share changes.
+- **Participant–Topic** — compares participant contributions across discovered topics.
+- **Text Intelligence** — n-grams, emoji frequency, questions and language estimates.
+- **N-gram Analysis** — phrase frequency and participant comparisons.
+- **Sentiment Indicators** — lexicon-based wording counts.
+- **Message Explorer** — filter and inspect messages.
+- **Export & Reports** — download a generated HTML report.
 
-### Experimental text-style classification
+## How the system works
 
-An optional Neutral/Flirty text-style classifier can run when a compatible locally supplied model artifact is present. It was trained using a **synthetic style-transformation dataset**. Its predictions must not be interpreted as evidence of anyone's intentions, attraction, feelings or real-world behaviour.
+```mermaid
+flowchart TD
+    A[WhatsApp TXT export] --> B[Parser]
+    B --> C[Structured messages]
+    C --> D[Conversation analytics]
+    C --> E[LDA and NMF topic modelling]
+    C --> F[N-gram and text indicators]
+    C --> G[Optional Neutral / Flirty classifier]
+    D --> H[Gradio dashboard]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[Explore charts, tables and HTML report]
+```
 
----
+1. Upload a WhatsApp TXT export.
+2. The parser extracts supported message records and creates a structured table.
+3. Analytics and NLP modules calculate conversation-level and message-level results.
+4. The dashboard presents interactive charts, tables and filters.
+5. An HTML report can be generated for the core analysis.
 
-## Dashboard preview
+## Flirt-style classifier: model and evaluation
 
-<details open>
-<summary><strong>📈 Daily topic activity</strong> — message counts assigned to discovered topics</summary>
-<br>
+The optional classifier uses **CountVectorizer + Linear Support Vector Classification (Linear SVC)**. It predicts one of two dataset labels: `Neutral` or `Flirty`.
 
-![Daily topic activity](assets/daily-topic-activity.png)
+The training data was based on the Hugging Face `shirshatzman/flirtflip-dataset`, containing 1,071 original examples and generated gentle, playful and bold rewrites. A group-aware train/test split kept rewrites derived from the same original message together, reducing the risk of related variants appearing in both training and test sets.
 
-</details>
+### Held-out evaluation
 
-<details>
-<summary><strong>🧩 Daily topic mix</strong> — relative topic share by date</summary>
-<br>
+| Metric | Result |
+|---|---:|
+| Accuracy | 98.26% |
+| Balanced accuracy | 97.91% |
+| Macro F1-score | 97.69% |
 
-![Daily topic mix](assets/daily-topic-mix.png)
+These are results on the project's held-out, synthetic style-transformation dataset. They are **not** evidence of 98% accuracy at detecting real-world flirting, attraction, romantic interest or intent. Real conversations contain context, shared history, sarcasm, cultural variation and ambiguity that this dataset does not represent.
 
-</details>
+The model artifact is optional and is not bundled in this public release. To enable classifier predictions, place a compatible file at:
 
----
+```text
+models/chatsense_tuned_linear_svm.joblib
+```
+
+The loader accepts a scikit-learn pipeline directly or a dictionary containing a `pipeline` entry. Without the artifact, the rest of the application remains usable, but classifier predictions are unavailable.
+
+## Methodology and limitations
+
+| Component | Interpretation and limitation |
+|---|---|
+| LDA / NMF | Exploratory statistical topic models. Their topic IDs are independent and should not be compared as if they represent the same topics. |
+| Theme labels | Keyword-based heuristic labels; they are not human-verified semantic summaries. |
+| Dominant topic | A message is associated with its strongest topic score; this does not mean the message has only one meaning. |
+| N-grams | Frequency of word sequences, not importance, intent or significance. |
+| Sentiment indicators | English word-lexicon counts, not a validated sentiment model or a measurement of someone's emotional state. Context, negation, sarcasm and multilingual wording can be missed. |
+| Language detection | Optional estimates; short messages may be classified unreliably. |
+| Flirt-style classification | Learns labels from synthetic writing-style transformations. It cannot determine actual feelings, intentions, attraction or behaviour. |
+| Call events | The current parser does not configure explicit call-event extraction; ordinary text mentioning a call is not treated as a call record. |
+
+**Use responsibly:** results are exploratory signals for understanding text patterns. Do not use them to judge, profile, accuse or make consequential decisions about people.
+
+## Privacy
+
+- Use synthetic data for public demonstrations.
+- Only analyse conversations you have permission to use.
+- Do not commit private WhatsApp exports, personal identifiers or private chat screenshots to the repository.
+- Review the hosting provider's privacy, processing and retention settings before uploading any conversation to a hosted instance.
+- Uploaded conversation text is processed by the application during the analysis session; do not assume that a public hosting environment is appropriate for sensitive data.
 
 ## Run locally
+
+### Requirements
+
+- Python 3.11
+- pip
+- Git
 
 ### 1. Clone the repository
 
@@ -125,16 +151,22 @@ git clone https://github.com/fawadsaleem-gif/NLP-Chatsense-ai.git
 cd NLP-Chatsense-ai
 ```
 
-### 2. Create an environment
+### 2. Create and activate an environment
 
-**Conda (recommended):**
+**Conda:**
 
 ```bash
 conda create -n chatsense python=3.11 -y
 conda activate chatsense
 ```
 
-Or create a virtual environment with `venv`.
+Or use `venv`:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment using the command for your operating system.
 
 ### 3. Install dependencies
 
@@ -143,147 +175,97 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Launch ChatSense AI
+### 4. Launch the app
 
 ```bash
 python app.py
 ```
 
-Open the local Gradio address printed in your terminal.
+Open the local Gradio URL printed in the terminal (usually `http://127.0.0.1:7860`).
 
-### 5. Try the sample conversation
+### 5. Try the synthetic sample
 
-Upload this fictional sample through the app:
+Upload this fictional sample through the interface:
 
 ```text
 data/sample/whatsapp_chat_synthetic.txt
 ```
 
-It is provided to demonstrate the workflow and does not represent a real private conversation.
+The sample is provided for demonstration and does not represent a real conversation.
 
----
+## Technology stack
 
-## Workflow
+| Technology | Role |
+|---|---|
+| Python | Application and analysis logic |
+| Gradio | Interactive web interface |
+| Pandas / NumPy | Data preparation and numerical operations |
+| scikit-learn | CountVectorizer, Linear SVC, LDA and NMF |
+| Joblib | Persisting and loading the optional classifier pipeline |
+| Plotly / Matplotlib | Data visualisation |
+| langdetect | Optional language estimation |
+| Git / GitHub | Version control and source hosting |
+| Render | Cloud deployment |
 
-```mermaid
-flowchart TD
-    A[WhatsApp TXT export] --> B[Parser and message preparation]
-    B --> C[Conversation analytics]
-    B --> D[Text feature extraction]
-    B --> E[LDA and NMF topic modelling]
-    B --> F[Unigram, bigram and trigram analysis]
-    C --> G[Interactive Gradio dashboard]
-    D --> G
-    E --> G
-    F --> G
-```
-
-1. **Input:** provide a WhatsApp text export.
-2. **Parse:** identify message timestamps, participants, message text and supported placeholders.
-3. **Analyse:** calculate activity statistics and run the available NLP analyses.
-4. **Explore:** inspect results through tables, charts and message-level views.
-
----
-
-## Methodology and limitations
-
-ChatSense AI is an exploratory analytics tool—not a system for determining people's private thoughts or relationships.
-
-| Component | What it does | Important limitation |
-|---|---|---|
-| LDA / NMF | Finds recurring word patterns across messages | Models discover topics independently; their topic IDs and labels are not directly comparable |
-| Theme suggestions | Applies keyword rules to suggest readable names | Labels are heuristic, not verified semantic interpretations or LLM-generated explanations |
-| Topic assignment | Assigns each message to its strongest topic score | A dominant assignment is not proof that a message has one exclusive meaning |
-| N-grams | Counts recurring one-, two- and three-word sequences | Frequency does not equal importance or intent |
-| Sentiment indicators | Counts words from a simple English lexicon | Context, sarcasm, negation and multilingual text are not reliably handled |
-| Language detection | Estimates language where the optional dependency is available | Short messages can produce unreliable results |
-| Emoji analysis | Counts emoji-like Unicode sequences | Complex multi-codepoint emoji may be split |
-| Call information | Uses explicit supported event markers only | Ordinary text such as “I missed your call” is not a call-event record |
-
-Small conversations are suitable for testing the workflow, but not for robust behavioural conclusions. See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for additional detail.
-
----
-
-## Project structure
+## Repository structure
 
 ```text
 NLP-Chatsense-ai/
 ├── app.py                         # Application entry point
 ├── app/
-│   ├── app.py                     # Gradio interface
+│   ├── app.py                     # Gradio interface and callbacks
 │   └── services/
-│       ├── analytics.py           # Conversation statistics
-│       ├── classification.py      # Optional text classifier
+│       ├── analytics.py           # Conversation statistics and charts
+│       ├── classification.py      # Optional Neutral/Flirty classifier
 │       ├── reporting.py           # HTML report generation
-│       ├── stage7_intelligence.py # Topic and text intelligence
+│       ├── stage7_intelligence.py # Topics, n-grams and text indicators
 │       └── whatsapp_parser.py     # WhatsApp TXT parsing
-├── assets/                        # Dashboard screenshots
-├── data/
-│   └── sample/                    # Fictional demonstration data
-├── docs/
-│   └── METHODOLOGY.md
-├── models/                        # Optional local model artifact
+├── assets/
+│   ├── chatsense-ai-overview.png  # Project infographic
+│   ├── chatsense-workflow.gif     # Animated workflow
+│   ├── daily-topic-activity.png  # Topic activity preview
+│   └── daily-topic-mix.png       # Topic mix preview
+├── data/sample/                  # Fictional demonstration data
+├── docs/                         # Supporting project documentation
+├── models/                       # Optional local model artifact
 ├── requirements.txt
 ├── DEPLOYMENT_CHECKLIST.md
 ├── LICENSE
 └── README.md
 ```
 
----
+## Deployment
 
-## Optional classifier model
+The application is configured to run as a Python web service on Render. The repository includes a root `app.py` launcher that starts the Gradio application using the host-provided port.
 
-The model binary is intentionally not included in this repository. To enable the experimental classifier, place a compatible joblib bundle at:
+Typical service settings:
 
-```text
-models/chatsense_tuned_linear_svm.joblib
-```
+| Setting | Value |
+|---|---|
+| Runtime | Python 3 |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `python app.py` |
+| Branch | `main` |
+| Hosting | Render Web Service |
 
-The bundle may be a scikit-learn pipeline directly or a dictionary containing a `pipeline` key. Without this artifact, the rest of the application can still be used; classifier predictions will be unavailable.
+On Render's free instance, the service may spin down after inactivity and take time to wake when a visitor returns. Free-tier CPU and memory limits may also affect larger conversations and topic-modelling workloads. See [`DEPLOYMENT_CHECKLIST.md`](DEPLOYMENT_CHECKLIST.md) before redeploying.
 
-Only use a model artifact that you have permission to distribute and that contains no private or sensitive training data.
+## AI-assisted development
 
----
+AI tools were used as supporting aids for technical explanations, debugging assistance and documentation refinement. The application’s data processing, topic modelling and message classification are implemented with conventional Python and scikit-learn methods. The Neutral/Flirty classifier is **not an LLM**. Suggestions from AI tools were reviewed and checked against the project rather than treated as authoritative output.
 
-## Project status and roadmap
+## Roadmap
 
-**Implemented in this release**
+- Add automated parser and analysis tests.
+- Add GitHub Actions for continuous integration.
+- Improve handling of WhatsApp export-format variations.
+- Add clearer model-availability diagnostics in the UI.
+- Evaluate on a larger, diverse and appropriately consented dataset before making broader claims about text-style classification.
+- Improve resource handling for larger conversations and hosted deployments.
 
-- [x] WhatsApp TXT parsing and conversation analytics
-- [x] Interactive Gradio dashboard
-- [x] LDA and NMF topic discovery
-- [x] Topic activity and topic-mix visualisations
-- [x] Unigram, bigram and trigram analysis
-- [x] Participant phrase comparisons
-- [x] Emoji, question and optional language signals
-- [x] Synthetic demonstration conversation
+## License
 
-**Potential next improvements**
-
-- [ ] Topic Explorer with deeper message drill-down
-- [ ] Broader WhatsApp export-format coverage and parser tests
-- [ ] More date-range and participant comparisons
-- [ ] Additional privacy controls and deployment hardening
-
----
-
-## 🧰 Built with
-
-[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Gradio](https://img.shields.io/badge/Gradio-FF7C00?logo=gradio&logoColor=white)](https://www.gradio.app/)
-[![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/python/)
-
----
-
-##  Contributing
-
-Ideas, bug reports and improvements are welcome. For substantial changes, open an issue first to discuss the proposal. Please do not submit real WhatsApp conversations, personal information or other private data in issues or pull requests.
-
-##  License
-
-Released under the MIT License. See [`LICENSE`](LICENSE).
+This project is released under the MIT License. See [`LICENSE`](LICENSE).
 
 ---
 
@@ -291,8 +273,6 @@ Released under the MIT License. See [`LICENSE`](LICENSE).
 
 **ChatSense AI — Explore conversations through data, not assumptions.**
 
-Made as an applied NLP and data-science portfolio project.
-
-[⬆ Back to top](#-chatsense-ai)
+[Back to top](#-chatsense-ai)
 
 </div>
