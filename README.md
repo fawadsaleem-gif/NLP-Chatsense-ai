@@ -8,8 +8,10 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Gradio](https://img.shields.io/badge/Gradio-6.32.0-FF7C00?logo=gradio&logoColor=white)](https://www.gradio.app/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![Render](https://img.shields.io/badge/Deployment-Render-46E3B7?logo=render&logoColor=black)](https://render.com/)
+[![Render](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=black)](https://nlp-chatsense-ai.onrender.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**[🚀 Open the live application](https://nlp-chatsense-ai.onrender.com)**  
 
 **Parse · Analyse · Discover · Explore**
 
@@ -234,9 +236,11 @@ NLP-Chatsense-ai/
 └── README.md
 ```
 
-## Deployment
+## Live application and deployment
 
-The application is configured to run as a Python web service on Render. The repository includes a root `app.py` launcher that starts the Gradio application using the host-provided port.
+**Live demo:** [https://nlp-chatsense-ai.onrender.com](https://nlp-chatsense-ai.onrender.com)
+
+The application is deployed as a Python web service on Render. The repository includes a root `app.py` launcher that starts the Gradio application using the host-provided port. On Render's free instance, the service may spin down after inactivity; the first visit after a spin-down can take around a minute while the service wakes up. Availability depends on the deployment remaining active and within the hosting provider's current limits.
 
 Typical service settings:
 
