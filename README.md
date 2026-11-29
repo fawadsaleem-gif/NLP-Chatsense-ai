@@ -277,11 +277,11 @@ Only use a model artifact that you have permission to distribute and that contai
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Ideas, bug reports and improvements are welcome. For substantial changes, open an issue first to discuss the proposal. Please do not submit real WhatsApp conversations, personal information or other private data in issues or pull requests.
 
-## 📄 License
+##  License
 
 Released under the MIT License. See [`LICENSE`](LICENSE).
 
