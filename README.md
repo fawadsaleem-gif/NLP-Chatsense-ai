@@ -51,13 +51,15 @@ The Render service is connected to this GitHub repository. When a change is push
 <details open>
 <summary><strong>Daily topic activity</strong></summary>
 <br>
-![Daily topic activity](assets/daily-topic-activity.png)
-</details>
-
-<details>
+<p align="center">
+  <img src="assets/daily-topic-activity.png" alt="Daily topic activity chart" width="100%">
+</p>
+</details><details>
 <summary><strong>Daily topic mix</strong></summary>
 <br>
-![Daily topic mix](assets/daily-topic-mix.png)
+<p align="center">
+  <img src="assets/daily-topic-mix.png" alt="Daily topic mix chart" width="100%">
+</p>
 </details>
 
 ## System architecture
