@@ -31,7 +31,7 @@ ChatSense AI is an interactive Natural Language Processing (NLP) application tha
 
 ChatSense AI is deployed as a Python web service on **Render**. Add the public service URL here once you have copied it from the Render dashboard:
 
-**Live demo:** `PASTE_YOUR_RENDER_URL_HERE`
+**Live demo:** `(https://nlp-chatsense-ai.onrender.com/)`
 
 The Render service is connected to this GitHub repository. When a change is pushed to the configured `main` branch, Render can automatically build and deploy the latest commit.
 
