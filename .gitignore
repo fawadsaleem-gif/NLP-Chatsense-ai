@@ -33,6 +33,3 @@ data/raw/*
 !data/raw/.gitkeep
 
 # Model files
-*.joblib
-*.pkl
-*.pickle
